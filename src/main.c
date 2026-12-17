@@ -18,6 +18,7 @@ int main(void) {
   }
 
   while (!glfwWindowShouldClose(window)) {
+    printf("Worked\n");
     glfwPollEvents();
   }
 
