@@ -1,5 +1,7 @@
+#include "Vulkan_Init.h"
 #include <GLFW/glfw3.h>
 #include <stdio.h>
+#include <vulkan/vulkan_core.h>
 
 int main(void) {
   if (!glfwInit()) {
@@ -17,11 +19,21 @@ int main(void) {
     return -1;
   }
 
+  ResultInitInstance mainInstance = VulkanInit();
+
+  if (mainInstance.result != VK_SUCCESS) {
+    printf("Failed init Vulkan instance\n");
+    vkDestroyInstance(mainInstance.instance, NULL);
+    glfwDestroyWindow(window);
+    glfwTerminate();
+    return -1;
+  }
+
   while (!glfwWindowShouldClose(window)) {
-    printf("Worked\n");
     glfwPollEvents();
   }
 
+  vkDestroyInstance(mainInstance.instance, NULL);
   glfwDestroyWindow(window);
   glfwTerminate();
 
